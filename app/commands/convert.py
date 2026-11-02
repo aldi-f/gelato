@@ -5,8 +5,8 @@ import logging
 
 from discord.ext import commands
 
-from utils import is_9gag_url, is_youtube_url, is_instagram_reels_url, is_twitter_url, is_reddit_url, convert_size
-from websites import Generic, Youtube, NineGAG, Instagram, Twitter, Reddit
+from utils import is_9gag_url, is_youtube_url, is_instagram_reels_url, is_twitter_url, is_reddit_url, is_tiktok_url, convert_size
+from websites import Generic, Youtube, NineGAG, Instagram, Twitter, Reddit, TikTok
 from websites.base import RestrictedVideo, VideoNotFound
 
 logger = logging.getLogger(__name__)
@@ -76,6 +76,9 @@ class convert(commands.Cog):
                 elif is_reddit_url(url):
                     website = Reddit(url)
                     logger.info("reddit")
+                elif is_tiktok_url(url):
+                    website = TikTok(url)
+                    logger.info("tiktok")
                 else:
                     website = Generic(url)
                     logger.info("generic")

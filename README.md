@@ -7,6 +7,7 @@ For now this supports:
 - Twitter/X
 - Youtube
 - Instagram
+- TikTok
 
 ### Running it
 Clone the repository:

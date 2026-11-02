@@ -40,6 +40,13 @@ def is_reddit_url(url: str) -> bool:
         return True
     return False
 
+def is_tiktok_url(url: str) -> bool:
+    pattern = r"https?://((www|m|vm|vt)\.)?tiktok\.com/.*"
+    match = re.match(pattern, url)
+    if match:
+        return True
+    return False
+
 
 def what_website(url: str) -> str:
     if is_9gag_url(url):
@@ -50,6 +57,8 @@ def what_website(url: str) -> str:
         return "twitter"
     elif is_youtube_url(url):
         return "youtube"
+    elif is_tiktok_url(url):
+        return "tiktok"
     else:
         return "unknown"
     
