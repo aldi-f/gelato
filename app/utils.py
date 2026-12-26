@@ -7,7 +7,7 @@ def is_instagram_reels_url(url: str) -> bool:
     if match:
         return True
     # new instagram url format for sharing links
-    pattern = r"https?://(?:www\.)?instagram\.com/share/reel/.*"
+    pattern = r"https?://(?:www\.)?instagram\.com/share/.*"
     match = re.match(pattern, url)
     # for posts instead
     pattern = r"https?://(?:www\.)?instagram\.com/p/.*"
@@ -61,7 +61,7 @@ def what_website(url: str) -> str:
         return "tiktok"
     else:
         return "unknown"
-    
+
 def convert_size(size_bytes):
    """
    Given size in bytes, convert it into readable number
